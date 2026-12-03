@@ -18,7 +18,7 @@
   /* Verde primario: verde medio de las hojas del logo, oscurecido lo justo
      para cumplir contraste AA con texto blanco encima */
   --color-primary: #00884a; /* fallback */
-  --color-primary: oklch(0.55 0.155 154);
+  --color-primary: oklch(0.535 0.155 154); /* 0.535: blanco encima pasa 4.5:1 (WCAG AA) */
 
   /* Hover / fondos de badge — usar siempre con texto oscuro (--color-ink) */
   --color-primary-light: #51bf68; /* fallback */

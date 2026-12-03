@@ -140,7 +140,7 @@ const isLinkActive = (href: string) => {
 </header>
 
 <!-- Mobile menu -->
-<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+<div class="mobile-menu" id="mobileMenu" inert>
   <nav aria-label="Menú móvil">
     <ul class="mobile-menu__list" role="list">
       {navLinks.map((link) => {
@@ -742,7 +742,7 @@ function openMenu() {
   menuToggle?.setAttribute('aria-expanded', 'true');
   menuToggle?.setAttribute('aria-label', 'Cerrar menú');
   mobileMenu?.classList.add('open');
-  mobileMenu?.setAttribute('aria-hidden', 'false');
+  if (mobileMenu) mobileMenu.inert = false;
   mobileBackdrop?.classList.add('open');
   document.body.style.overflow = 'hidden';
 }
@@ -751,7 +751,7 @@ function closeMenu() {
   menuToggle?.setAttribute('aria-expanded', 'false');
   menuToggle?.setAttribute('aria-label', 'Abrir menú');
   mobileMenu?.classList.remove('open');
-  mobileMenu?.setAttribute('aria-hidden', 'true');
+  if (mobileMenu) mobileMenu.inert = true; // ponytail: inert = ni foco ni lector de pantalla cuando está cerrado
   mobileBackdrop?.classList.remove('open');
   document.body.style.overflow = '';
   // Collapse any open accordion submenus so the menu reopens fresh
