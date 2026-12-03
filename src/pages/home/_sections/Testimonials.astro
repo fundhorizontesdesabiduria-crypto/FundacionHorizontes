@@ -14,7 +14,7 @@ import Ola from '@/components/Ola.astro';
       {testimonials.map((t, i) => (
         <figure class:list={['testimonial reveal', `reveal-delay-${i + 1}`, { 'testimonial--vertical': t.vertical }]}>
           <!-- #t=0.5: muestra un fotograma como portada sin generar imagen aparte -->
-          <video class="testimonial__video" src={`${import.meta.env.BASE_URL}${t.video}#t=0.5`} controls preload="metadata" playsinline aria-label={`Testimonio: ${t.role}`}></video>
+          <video class="testimonial__video" src={`${import.meta.env.BASE_URL}${t.video}#t=0.5`} controls preload="none" playsinline aria-label={`Testimonio: ${t.role}`}></video>
         </figure>
       ))}
     </div>

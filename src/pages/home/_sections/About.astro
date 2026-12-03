@@ -10,7 +10,9 @@ import { pillars } from '../_data/index';
           alt="Grupo de niños y jóvenes de la Fundación Horizontes de Sabiduría en un parque de Bogotá"
           width="1600"
           height="1200"
-          loading="eager"
+          srcset={`${import.meta.env.BASE_URL}images/fotos/jovenes-parque-800.jpeg 800w, ${import.meta.env.BASE_URL}images/fotos/jovenes-parque.jpeg 1600w`}
+          sizes="(max-width: 1023px) 100vw, 50vw"
+          loading="lazy"
           class="about__img"
         />
       </div>

@@ -111,7 +111,7 @@ const donarHref = withBase('/donaciones');
                 <video
                   src={`${withBase(t.video)}#t=0.5`}
                   controls
-                  preload="metadata"
+                  preload="none"
                   playsinline
                   aria-label={`Testimonio: ${t.nombre}`}
                   class="comunidad__video"
@@ -188,7 +188,6 @@ const donarHref = withBase('/donaciones');
 
 </BaseLayout>
 
-<script type="module" src="https://cdn.jsdelivr.net/npm/@lottiefiles/dotlottie-wc@0.9.27/dist/dotlottie-wc.js"></script>
 
 <style>
 .padrino-narrow { max-width: 760px; }

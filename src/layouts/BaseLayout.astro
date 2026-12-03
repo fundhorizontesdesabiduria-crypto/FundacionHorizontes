@@ -88,6 +88,38 @@ const { title, description, image, type } = Astro.props;
       );
 
       document.querySelectorAll('.reveal, [data-anim]').forEach((el) => observer.observe(el));
+
+      // ponytail: videos con preload="none" no se descargan al abrir la página;
+      // al acercarse (600px) piden solo la metadata para mostrar la portada.
+      const videoObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            (entry.target as HTMLVideoElement).preload = 'metadata';
+            videoObserver.unobserve(entry.target);
+          });
+        },
+        { rootMargin: '600px 0px' }
+      );
+      document.querySelectorAll('video[preload="none"]').forEach((v) => videoObserver.observe(v));
+
+      // ponytail: el reproductor Lottie (375 KB) se descarga solo cuando la
+      // primera animación está por entrar en pantalla, no al abrir la página.
+      const lotties = document.querySelectorAll('dotlottie-wc');
+      if (lotties.length) {
+        const lottieObserver = new IntersectionObserver(
+          (entries) => {
+            if (!entries.some((e) => e.isIntersecting)) return;
+            lottieObserver.disconnect();
+            const s = document.createElement('script');
+            s.type = 'module';
+            s.src = 'https://cdn.jsdelivr.net/npm/@lottiefiles/dotlottie-wc@0.9.27/dist/dotlottie-wc.js';
+            document.head.append(s);
+          },
+          { rootMargin: '600px 0px' }
+        );
+        lotties.forEach((l) => lottieObserver.observe(l));
+      }
     </script>
   </body>
 </html>
