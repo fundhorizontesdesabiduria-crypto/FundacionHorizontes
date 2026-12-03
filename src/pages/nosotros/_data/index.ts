@@ -1,6 +1,6 @@
 export const seo = {
   title: 'Quiénes Somos | Fundación Horizontes de Sabiduría — Bogotá',
-  description: 'Misión, visión y equipo de la Fundación Horizontes de Sabiduría, entidad sin ánimo de lucro por la inclusión de personas con discapacidad cognitiva en Bogotá.',
+  description: 'Historia, misión y visión de la Fundación Horizontes de Sabiduría, entidad sin ánimo de lucro por la inclusión de personas con discapacidad cognitiva en Bogotá.',
 };
 
 // Actualiza estos números con los datos reales de la fundación
@@ -47,3 +47,6 @@ export const razones: { title: string; desc: string }[] = [
     desc: 'Líneas propias para niñez, juventud y adultez.',
   },
 ];
+
+// ponytail: sección «Nuestro equipo» oculta (Nosotros, menú y ola de Enfoque). Poner en true para mostrarla.
+export const mostrarEquipo = false;

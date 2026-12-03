@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { seo } from './_data/index';
+import { seo, mostrarEquipo } from './_data/index';
 import PageHeader from './_sections/PageHeader.astro';
 import Historia from './_sections/Historia.astro';
 import Impacto from './_sections/Impacto.astro';
@@ -19,7 +19,7 @@ import './styles/index.css';
   <Impacto />
   <MisionVision />
   <Enfoque />
-  <Equipo />
+  {mostrarEquipo && <Equipo />}
   <PorQueElegirnos />
   <Aliados />
   <ContactCta />

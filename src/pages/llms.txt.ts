@@ -37,7 +37,7 @@ Por ahora las donaciones se reciben por transferencia a la ${c.tipo.toLowerCase(
 ## Páginas
 
 - [Inicio](${url('/')})
-- [Quiénes somos](${url('/nosotros')}): historia, misión, visión y equipo
+- [Quiénes somos](${url('/nosotros')}): historia, misión y visión
 - [Programas](${url('/programas')})
 - [Blog](${url('/blog')}): artículos sobre inclusión educativa y discapacidad cognitiva
 - [Contacto](${url('/contacto')})
