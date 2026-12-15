@@ -2,6 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { seo } from './_data/index';
 import PageHeader from './_sections/PageHeader.astro';
+import Donaton from './_sections/Donaton.astro';
 import ComoDonar from './_sections/ComoDonar.astro';
 import DestinosDonacion from './_sections/DestinosDonacion.astro';
 import Transparencia from './_sections/Transparencia.astro';
@@ -11,6 +12,7 @@ import './styles/index.css';
 
 <BaseLayout title={seo.title} description={seo.description}>
   <PageHeader />
+  <Donaton />
   <ComoDonar />
   <DestinosDonacion />
   <Transparencia />

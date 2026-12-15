@@ -38,7 +38,7 @@ export const ALIADOS_MINIMO = 0;
 
 export const huecos = (n: number, minimo: number) => Array.from({ length: Math.max(0, minimo - n) });
 
-// Cuenta para donaciones y Plan Padrino (por ahora solo transferencia).
+// Cuenta para donaciones y Plan Padrino (también hay QR Bre-B en Donaciones).
 export const cuentaBancaria = {
   banco: 'Banco Caja Social',
   logoBanco: '/images/bancos/banco-caja-social.webp',
@@ -46,4 +46,18 @@ export const cuentaBancaria = {
   numero: '24159787089',
   titular: 'Fundación Horizontes de Sabiduría',
   nit: '902.040.005-1',
+};
+
+// Campaña Donatón: aviso flotante en todo el sitio + sección en Donaciones.
+// ponytail: al terminar la campaña, poner activa en false y se apaga en todas partes.
+export const donaton = {
+  activa: true,
+  titulo: 'Nuestra primera Donatón',
+  lema: 'Un primer paso para acompañar a las familias y abrir caminos de educación.',
+  meta: '$32 millones',
+  metaDetalle: 'para apadrinar a 5 niños, niñas, adolescentes y jóvenes',
+  aporteMinimo: '$100.000',
+  poster: '/images/donaton/donaton.jpg',
+  foto: '/images/donaton/nina.webp',
+  fotoAncha: '/images/donaton/nina-ancha.webp',
 };

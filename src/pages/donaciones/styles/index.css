@@ -6,6 +6,8 @@
   gap: clamp(3rem, 5vw, 5rem);
   align-items: start;
 }
+/* sin esto el contenido más ancho (botón, número de cuenta) estira la columna en celular */
+.como-donar-inner > * { min-width: 0; }
 
 .como-donar__copy { display: flex; flex-direction: column; gap: var(--space-6); }
 .como-donar__copy h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
@@ -26,6 +28,9 @@
 
 .donacion-method .btn {
   align-self: flex-start;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
 }
 
 .donacion-method:hover {
@@ -36,28 +41,6 @@
 .donacion-method h3 { font-size: 1rem; color: var(--color-ink); }
 .donacion-method p { font-size: 0.9375rem; color: var(--color-ink-muted); line-height: 1.6; }
 .donacion-placeholder { font-style: italic; color: var(--color-ink-muted) !important; }
-
-.donacion-visual {
-  overflow: hidden;
-  border-radius: var(--radius-lg);
-  box-shadow: 0 8px 32px oklch(0.26 0.035 145 / 0.10);
-  transition: box-shadow 400ms var(--ease-expo);
-}
-
-.donacion-visual:hover {
-  box-shadow: 0 16px 48px oklch(0.26 0.035 145 / 0.16);
-}
-
-.donacion-img {
-  width: 100%;
-  height: 400px;
-  object-fit: cover;
-  transition: transform 600ms var(--ease-expo);
-}
-
-.donacion-visual:hover .donacion-img {
-  transform: scale(1.06);
-}
 
 .destinos-grid { display: flex; flex-direction: column; gap: var(--space-5); max-width: 700px; margin-inline: auto; }
 
@@ -148,6 +131,5 @@
 
 @media (max-width: 1023px) {
   .como-donar-inner { grid-template-columns: 1fr; }
-  .donacion-img { height: 280px; }
   .transparencia-inner { grid-template-columns: 1fr; }
 }

@@ -1,0 +1,58 @@
+---
+// Póster QR Bre-B (Banco Caja Social) tal cual lo entregó el banco. Se usa en Donaciones y Plan Padrino.
+import { withBase } from '@/utils/url';
+
+interface Props { id?: string; class?: string }
+const { id, class: clase } = Astro.props;
+const qr = withBase('/images/bancos/qr-bre-b.jpg');
+---
+<figure class:list={['qr-breb', clase]} id={id}>
+  <a href={qr} target="_blank" rel="noopener" class="qr-breb__img-link" aria-label="Ver el código QR Bre-B en tamaño completo">
+    <img
+      src={qr}
+      alt="Código QR Bre-B de la Fundación Horizontes de Sabiduría, Banco Caja Social"
+      width="1190"
+      height="1683"
+      loading="lazy"
+      class="qr-breb__img"
+    />
+  </a>
+  <figcaption class="qr-breb__pie">
+    <p><strong>¿Estás en el celular?</strong> Descarga el código y ábrelo desde la opción «Pagar con QR» de tu app, eligiendo la imagen de tu galería.</p>
+    <a href={qr} download="QR-Bre-B-Fundacion-Horizontes-de-Sabiduria.jpg" class="btn btn-outline">Descargar código QR</a>
+  </figcaption>
+</figure>
+
+<style>
+.qr-breb {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: 420px;
+  width: 100%;
+  margin: 0;
+  justify-self: center;
+  text-align: left;
+  scroll-margin-top: calc(var(--nav-height) + var(--space-6));
+}
+.qr-breb__img-link {
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 32px oklch(0.26 0.035 145 / 0.12);
+  transition: box-shadow 400ms var(--ease-expo), transform 400ms var(--ease-expo);
+}
+.qr-breb__img-link:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 48px oklch(0.26 0.035 145 / 0.18);
+}
+.qr-breb__img-link:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 4px; }
+.qr-breb__img { display: block; width: 100%; height: auto; }
+.qr-breb__pie { display: flex; flex-direction: column; gap: var(--space-4); }
+.qr-breb__pie p { font-size: 0.9375rem; line-height: 1.6; color: var(--color-ink-muted); margin: 0; }
+.qr-breb__pie strong { color: var(--color-ink); }
+.qr-breb__pie .btn { align-self: flex-start; }
+@media (prefers-reduced-motion: reduce) {
+  .qr-breb__img-link { transition: none; }
+}
+</style>

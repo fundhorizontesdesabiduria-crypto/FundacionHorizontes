@@ -13,6 +13,7 @@ export const GET: APIRoute = ({ site }) => {
 
 - Instagram: https://www.instagram.com/fundhorizontesdesabiduria/
 - Facebook: https://www.facebook.com/profile.php?id=61596829832263
+- LinkedIn: https://www.linkedin.com/company/fundaci%C3%B3n-horizontes-de-sabidur%C3%ADa/
 - Dirección: Calle 43B Sur # 72U-08, Bogotá D.C., Colombia
 - Correo: contacto@fundhorizontesdesabiduria.org
 - WhatsApp: +57 317 375 9920
@@ -30,7 +31,7 @@ Permite apadrinar la educación inclusiva de un niño o joven con discapacidad c
 
 ## Cómo donar
 
-Por ahora las donaciones se reciben por transferencia a la ${c.tipo.toLowerCase()} del ${c.banco} N.° ${c.numero} a nombre de ${c.titular} (NIT ${c.nit}). El comprobante se envía por WhatsApp.
+Las donaciones se reciben por transferencia a la ${c.tipo.toLowerCase()} del ${c.banco} N.° ${c.numero} a nombre de ${c.titular} (NIT ${c.nit}), o con el código QR Bre-B publicado en la página de donaciones (se paga desde la app de cualquier entidad habilitada). El comprobante se envía por WhatsApp.
 
 - [Donaciones](${url('/donaciones')})
 

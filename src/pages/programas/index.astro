@@ -201,7 +201,10 @@ const programs = [
   border-bottom: 1px solid oklch(0.26 0.035 145 / 0.1);
   box-shadow: 0 2px 12px oklch(0.26 0.035 145 / 0.06);
   padding-block: var(--space-3);
+  transition: top 450ms var(--ease-expo);
 }
+/* Cuando el header se esconde al bajar, la barra sube a ocupar su lugar. */
+:global(body:has(.navbar.nav-hidden)) .qnav { top: 0; }
 
 .qnav .container {
   /* allow horizontal scroll without showing scrollbar */

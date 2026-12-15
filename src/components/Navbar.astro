@@ -214,8 +214,11 @@ const isLinkActive = (href: string) => {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid oklch(0.86 0.032 90 / 0.6);
-  transition: box-shadow 300ms var(--ease-out);
+  transition: box-shadow 300ms var(--ease-out), transform 450ms var(--ease-expo);
 }
+
+/* Se esconde al bajar y vuelve al subir (ver script). */
+.navbar.nav-hidden { transform: translateY(-100%); box-shadow: none; }
 
 .navbar.scrolled {
   box-shadow: var(--shadow-nav);
@@ -638,9 +641,27 @@ const menuToggle = document.getElementById('menuToggle');
 const mobileMenu = document.getElementById('mobileMenu');
 const mobileBackdrop = document.getElementById('mobileBackdrop');
 
-// Scroll shadow
+// Scroll: sombra + header que se esconde al bajar y reaparece al subir.
+// ponytail: umbral de 8px para ignorar el temblor del scroll táctil.
+let lastY = window.scrollY;
+let ticking = false;
+const menuAbierto = () =>
+  menuToggle?.getAttribute('aria-expanded') === 'true' ||
+  !!document.querySelector('[data-mega-trigger][aria-expanded="true"]') ||
+  !!navbar?.contains(document.activeElement);
 window.addEventListener('scroll', () => {
-  navbar?.classList.toggle('scrolled', window.scrollY > 10);
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(() => {
+    const y = window.scrollY;
+    navbar?.classList.toggle('scrolled', y > 10);
+    if (Math.abs(y - lastY) > 8) {
+      const bajando = y > lastY && y > (navbar?.offsetHeight ?? 0);
+      navbar?.classList.toggle('nav-hidden', bajando && !menuAbierto());
+      lastY = y;
+    }
+    ticking = false;
+  });
 }, { passive: true });
 
 // ─── Desktop mega-menus ──────────────────────────────────────────────

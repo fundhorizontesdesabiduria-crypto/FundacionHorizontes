@@ -1,0 +1,170 @@
+---
+import { donaton as d } from '@/data/organizacion';
+import { withBase } from '@/utils/url';
+
+const mostrar = d.activa;
+---
+{mostrar && (
+  <aside class="donaton" id="donatonAviso" aria-label="Campaña Donatón">
+    <a class="donaton__enlace" href={withBase('/donaciones/#donaton')}>
+      <picture class="donaton__foto">
+        <source media="(min-width: 1024px)" srcset={withBase(d.fotoAncha)} width="490" height="327" />
+        <img src={withBase(d.foto)} alt="" width="240" height="240" decoding="async" />
+      </picture>
+      <span class="donaton__texto">
+        <strong class="donaton__titulo">{d.titulo}</strong>
+        <span class="donaton__meta">Meta: <b>{d.meta}</b><span class="donaton__meta-detalle"> {d.metaDetalle}</span></span>
+        <span class="donaton__cta">
+          Quiero donar
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </span>
+      </span>
+    </a>
+    <button type="button" class="donaton__cerrar" aria-label="Cerrar aviso de la Donatón">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+    </button>
+  </aside>
+)}
+
+<script>
+  // ponytail: visible desde que carga la página; la X lo cierra solo en esta página.
+  const aviso = document.getElementById('donatonAviso');
+  if (aviso) {
+    const cerrar = () => {
+      aviso.classList.add('is-cerrando');
+      setTimeout(() => (aviso.hidden = true), 300);
+    };
+    aviso.querySelector('.donaton__cerrar')?.addEventListener('click', cerrar);
+    aviso.addEventListener('keydown', (e) => { if (e.key === 'Escape') cerrar(); });
+  }
+</script>
+
+<style>
+.donaton {
+  --donaton-borde: 1.5rem;
+  position: fixed;
+  z-index: var(--z-fab);
+  left: 1rem;
+  right: calc(var(--donaton-borde) + 56px + 0.75rem); /* deja libre el botón de WhatsApp */
+  bottom: calc(var(--donaton-borde) + env(safe-area-inset-bottom, 0px));
+  border-radius: var(--radius-md);
+  background: var(--color-white);
+  box-shadow: 0 12px 32px -8px oklch(0.26 0.035 145 / 0.28), 0 2px 6px oklch(0.26 0.035 145 / 0.08);
+  animation: donaton-entrada 600ms var(--ease-expo) 200ms both;
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+.donaton.is-cerrando { opacity: 0; transform: translateY(12px); }
+@keyframes donaton-entrada { from { opacity: 0; transform: translateY(16px); } }
+
+.donaton__enlace {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 8px 40px 8px 8px;
+  color: var(--color-ink);
+  text-decoration: none;
+  border-radius: inherit;
+}
+.donaton__enlace:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; }
+
+.donaton__foto { flex: none; }
+.donaton__foto img {
+  display: block;
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.donaton__texto { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.donaton__titulo {
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-ink);
+}
+.donaton__meta { font-size: 0.8125rem; line-height: 1.4; color: var(--color-ink-muted); }
+.donaton__meta b { color: var(--color-primary); font-weight: 700; }
+.donaton__meta-detalle { display: none; }
+.donaton__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.donaton__cerrar {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+  transition: background-color 200ms, color 200ms;
+}
+.donaton__cerrar:hover { background: var(--color-surface); color: var(--color-ink); }
+.donaton__cerrar:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 1px; }
+
+/* Desktop: tarjeta con foto arriba, sobre el botón de WhatsApp */
+@media (min-width: 1024px) {
+  .donaton {
+    left: auto;
+    right: var(--donaton-borde);
+    bottom: calc(var(--donaton-borde) + 56px + 1rem);
+    width: 300px;
+    border-radius: var(--radius-lg);
+    transform-origin: bottom right;
+  }
+  .donaton__enlace { flex-direction: column; align-items: stretch; gap: 0; padding: 0; }
+  .donaton__foto { overflow: hidden; border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+  .donaton__foto img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center 35%;
+    border-radius: 0;
+    transition: transform 600ms var(--ease-expo);
+  }
+  .donaton__enlace:hover .donaton__foto img { transform: scale(1.04); }
+  .donaton__texto { gap: var(--space-2); padding: var(--space-4) var(--space-5) var(--space-5); }
+  .donaton__titulo { font-size: 1.125rem; }
+  .donaton__meta { font-size: 0.875rem; }
+  .donaton__meta-detalle { display: inline; }
+  .donaton__cta {
+    align-self: flex-start;
+    margin-top: var(--space-2);
+    padding: 0.6rem 1.1rem;
+    border-radius: var(--radius-sm);
+    background: var(--color-primary);
+    color: var(--color-white);
+    font-size: 0.875rem;
+    transition: background-color 200ms, gap 200ms var(--ease-expo);
+  }
+  .donaton__enlace:hover .donaton__cta { background: var(--color-ink); gap: 8px; }
+  .donaton__cerrar {
+    top: 10px;
+    right: 10px;
+    width: 32px;
+    height: 32px;
+    background: oklch(1 0 0 / 0.92);
+    color: var(--color-ink);
+    box-shadow: 0 2px 8px oklch(0.22 0.04 150 / 0.18);
+  }
+  .donaton__cerrar:hover { background: var(--color-white); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .donaton, .donaton__foto img, .donaton__cta { transition: none; }
+  .donaton { animation: none; }
+}
+</style>

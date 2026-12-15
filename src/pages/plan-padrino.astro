@@ -1,6 +1,7 @@
 ---
 import PageHeader from '@/components/PageHeader.astro';
 import CuentaBancaria from '@/components/CuentaBancaria.astro';
+import QrBreB from '@/components/QrBreB.astro';
 import Ola from '@/components/Ola.astro';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { withBase } from '@/utils/url';
@@ -142,8 +143,8 @@ const donarHref = withBase('/donaciones');
         Los valores corresponden a las tarifas de 2026. Sus incrementos estarán sujetos a las tarifas que la Secretaría de Educación de Bogotá establezca cada año, con el fin de cubrir los gastos educativos contemplados en el Plan Padrino.
       </p>
       <p>Si deseas hacerlo posible, puedes convertirte en padrino y ayudarnos a mantener abierta esta oportunidad educativa.</p>
-      <p>Puedes hacer tu aporte por transferencia a esta cuenta:</p>
-      <div class="padrino-costo__cuenta"><CuentaBancaria /></div>
+      <p>Puedes hacer tu aporte por transferencia a esta cuenta o escaneando nuestro código QR Bre-B desde la app de tu banco:</p>
+      <div class="padrino-costo__cuenta"><CuentaBancaria /><QrBreB /></div>
     </div>
     <Ola color="var(--color-surface)" />
   </section>
@@ -457,7 +458,12 @@ const donarHref = withBase('/donaciones');
   border-radius: var(--radius-sm);
 }
 .padrino-costo__partes strong { font-family: var(--font-display); font-size: 1.5rem; color: var(--color-accent); }
-.padrino-costo__cuenta { display: flex; justify-content: center; }
+.padrino-costo__cuenta {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: var(--space-8);
+  /* más ancho que el texto (680px) para que cuenta + QR quepan lado a lado; en celular no se sale */
+  margin-inline: calc(50% - min(430px, 50vw - 1.25rem));
+}
+.padrino-costo__cuenta > :global(.qr-breb) { max-width: 300px; }
 .padrino-costo__nota { font-size: 0.875rem; color: var(--color-ink-muted); }
 
 /* ── CTA ── */

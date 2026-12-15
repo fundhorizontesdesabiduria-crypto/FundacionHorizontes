@@ -113,6 +113,9 @@ html {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* las olas a 100vw miden también la barra de scroll; clip (no hidden) no rompe position: sticky */
+main { overflow-x: clip; }
+
 body {
   font-family: var(--font-body);
   background-color: var(--color-bg);

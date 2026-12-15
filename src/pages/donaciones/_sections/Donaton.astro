@@ -1,0 +1,100 @@
+---
+import { donaton as d } from '@/data/organizacion';
+import { withBase } from '@/utils/url';
+---
+{d.activa && (
+  <section class="section donaton-campana" id="donaton" aria-labelledby="donaton-heading">
+    <div class="container donaton-campana__inner">
+      <a href={withBase(d.poster)} target="_blank" rel="noopener" class="donaton-campana__poster reveal" aria-label="Ver el póster de la Donatón en tamaño completo">
+        <img
+          src={withBase(d.poster)}
+          alt={`${d.titulo}. ${d.lema} Meta: ${d.meta} ${d.metaDetalle}. Aportes desde ${d.aporteMinimo}; también puedes apadrinar el año completo de un niño.`}
+          width="1080"
+          height="1350"
+          loading="lazy"
+        />
+      </a>
+
+      <div class="donaton-campana__copy reveal reveal-delay-2">
+        <h2 id="donaton-heading">{d.titulo}</h2>
+        <p class="donaton-campana__lema">{d.lema}</p>
+
+        <dl class="donaton-campana__datos">
+          <div>
+            <dt>Meta</dt>
+            <dd><strong>{d.meta}</strong> {d.metaDetalle}.</dd>
+          </div>
+          <div>
+            <dt>Aportes</dt>
+            <dd>Desde <strong>{d.aporteMinimo}</strong>. También puedes apadrinar el año completo de un niño.</dd>
+          </div>
+        </dl>
+
+        <div class="donaton-campana__acciones">
+          <a href="#como-donar" class="btn btn-primary">Donar ahora</a>
+          <a href={withBase('/plan-padrino')} class="btn btn-outline">Apadrinar un niño</a>
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+.donaton-campana { scroll-margin-top: var(--nav-height); }
+.donaton-campana__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: center;
+}
+.donaton-campana__poster {
+  display: block;
+  max-width: 460px;
+  width: 100%;
+  justify-self: center;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 18px 44px -16px oklch(0.26 0.035 145 / 0.35);
+  transition: transform 500ms var(--ease-expo), box-shadow 500ms var(--ease-expo);
+}
+.donaton-campana__poster:hover { transform: translateY(-4px); box-shadow: 0 26px 56px -18px oklch(0.26 0.035 145 / 0.4); }
+.donaton-campana__poster:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 4px; }
+.donaton-campana__poster img { display: block; width: 100%; height: auto; }
+
+.donaton-campana__copy { display: flex; flex-direction: column; gap: var(--space-6); }
+.donaton-campana__copy h2 { font-size: clamp(1.75rem, 3.4vw, 2.75rem); text-wrap: balance; }
+.donaton-campana__lema { font-size: 1.125rem; line-height: 1.7; color: var(--color-ink); max-width: 46ch; }
+
+.donaton-campana__datos { display: flex; flex-direction: column; margin: 0; }
+.donaton-campana__datos > div {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: var(--space-4);
+  padding-block: var(--space-4);
+  border-top: 1px solid oklch(0.26 0.035 145 / 0.12);
+}
+.donaton-campana__datos > div:last-child { border-bottom: 1px solid oklch(0.26 0.035 145 / 0.12); }
+.donaton-campana__datos dt {
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-primary);
+  padding-top: 3px;
+}
+.donaton-campana__datos dd { margin: 0; font-size: 1rem; line-height: 1.6; color: var(--color-ink-muted); }
+.donaton-campana__datos strong { color: var(--color-ink); font-family: var(--font-display); font-size: 1.125rem; }
+
+.donaton-campana__acciones { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+@media (max-width: 1023px) {
+  .donaton-campana__inner { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .donaton-campana__datos > div { grid-template-columns: 1fr; gap: var(--space-1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .donaton-campana__poster { transition: none; }
+}
+</style>
