@@ -74,7 +74,7 @@ const cuerpo = (await Astro.slots.render('default')).replaceAll('href="/', `href
 
   <!-- Cuerpo del artículo -->
   <div class="post-layout">
-    <article class="post-body prose reveal">
+    <article class="post-body prose">
       <Fragment set:html={cuerpo} />
     </article>
 
