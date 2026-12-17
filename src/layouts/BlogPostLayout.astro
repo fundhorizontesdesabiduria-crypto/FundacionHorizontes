@@ -9,6 +9,7 @@ const formattedDate = frontmatter.date
       day: 'numeric',
       month: 'long',
       year: 'numeric',
+      timeZone: 'UTC',
     })
   : '';
 // Los enlaces internos de los posts ("/contacto") no llevan la base del sitio
@@ -24,7 +25,9 @@ const cuerpo = (await Astro.slots.render('default')).replaceAll('href="/', `href
     image: frontmatter.image ? new URL(withBase(frontmatter.image), Astro.site).href : undefined,
     datePublished: frontmatter.date,
     inLanguage: "es-CO",
-    author: { "@type": "Organization", name: "Fundación Horizontes de Sabiduría" },
+    author: frontmatter.author
+      ? { "@type": "Person", name: frontmatter.author, jobTitle: frontmatter.authorRole }
+      : { "@type": "Organization", name: "Fundación Horizontes de Sabiduría" },
     publisher: { "@type": "NGO", name: "Fundación Horizontes de Sabiduría", url: "https://www.fundhorizontesdesabiduria.org" },
     mainEntityOfPage: Astro.url.href,
   })} />
@@ -55,6 +58,11 @@ const cuerpo = (await Astro.slots.render('default')).replaceAll('href="/', `href
       <h1 class="post-hero__title reveal reveal-delay-1">{frontmatter.title}</h1>
       {frontmatter.description && (
         <p class="post-hero__desc reveal reveal-delay-2">{frontmatter.description}</p>
+      )}
+      {frontmatter.author && (
+        <p class="post-hero__author reveal reveal-delay-3">
+          Por <strong>{frontmatter.author}</strong>{frontmatter.authorRole && `, ${frontmatter.authorRole.toLowerCase()}`}
+        </p>
       )}
       {formattedDate && (
         <time datetime={frontmatter.date} class="post-hero__date reveal reveal-delay-3">
@@ -199,6 +207,12 @@ const cuerpo = (await Astro.slots.render('default')).replaceAll('href="/', `href
   max-width: 58ch;
   line-height: 1.6;
 }
+
+.post-hero__author {
+  font-size: 0.9375rem;
+  color: oklch(1 0 0 / 0.8);
+}
+.post-hero__author strong { color: var(--color-white); }
 
 .post-hero__date {
   font-size: 0.875rem;

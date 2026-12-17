@@ -55,7 +55,7 @@ const categories = ['Educación consciente', 'Desarrollo humano', 'Comunidad', '
             <div class="blog-card__meta">
               <span class="blog-card__cat">{post.category}</span>
               <time datetime={post.date} class="blog-card__date">
-                {new Date(post.date).toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' })}
+                {new Date(post.date).toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}
               </time>
             </div>
             <h2 class="blog-card__title">
