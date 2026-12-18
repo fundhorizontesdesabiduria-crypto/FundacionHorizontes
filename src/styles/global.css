@@ -47,6 +47,9 @@
   --color-ink: #0b2010; /* fallback */
   --color-ink: oklch(0.22 0.04 150);
 
+  --color-footer: #f2f7f0; /* fallback; fondo del pie y de las olas que llegan a él */
+  --color-footer: oklch(0.972 0.012 145);
+
   --color-ink-muted: #4a5a4d; /* fallback */
   --color-ink-muted: oklch(0.45 0.03 150);
 

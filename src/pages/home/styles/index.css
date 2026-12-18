@@ -150,10 +150,10 @@
   fill: var(--color-bg);
 }
 
-/* Cuando la sección siguiente es el footer oscuro (--color-ink) en vez
+/* Cuando la sección siguiente es el footer (--color-footer) en vez
    del fondo blanco/claro habitual */
-.section-wave-path--ink {
-  fill: var(--color-ink);
+.section-wave-path--footer {
+  fill: var(--color-footer);
 }
 
 /* ═══ QUICK ACCESS ═══════════════════════════════════════════════════════ */
